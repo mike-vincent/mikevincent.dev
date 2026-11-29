@@ -1,36 +1,24 @@
-// Resume data. Extracted from the committed page markup.
+// Canonical resume data — max 3 bullets per role, 100% parity with resume.tex & public/resume.pdf
 export const roles = [
   {
     "title": "Lead Software Engineer",
     "org": "PwC",
     "url": "https://www.pwc.com",
-    "period": "2024 to present",
+    "period": "Sep 2024 to Present",
     "location": "Los Angeles, CA",
-    "blurb": "Card tokenization, fraud models, and hybrid search for Capital One and Discover.",
+    "blurb": "Engineer on the AIML Platform for Capital One and Discover Global Payments Network.",
     "bullets": [
       {
-        "lead": "Discover Global Network Fraud ML",
-        "text": "Real-time fraud and gambling detection. Live feature pipelines and risk models score payments as they happen."
+        "lead": "Discover Global Payments Network Fraud ML Models",
+        "text": "Real-time credit card fraud and prohibited-transaction detection for merchants and cardholders. PyTorch sequence, Transformer, and graph models on Kafka feature pipelines, Kubeflow Pipelines, and Argo CI/CD."
       },
       {
         "lead": "Capital One Databolt",
-        "text": "Vaultless, field-level tokenization in Go and TypeScript. AI, analytics, and payments use tokens and never see real card numbers."
+        "text": "Vaultless card-number tokenization APIs in Go and TypeScript over gRPC and REST. AI, analytics, and payment systems run on tokens without raw card data."
       },
       {
-        "lead": "Capital One Eno",
-        "text": "Live NLU, entity, and intent models moved off Kubeflow and onto Capital One's enterprise AI platform."
-      },
-      {
-        "lead": "CapitalOne.com Search",
-        "text": "Hybrid search and indexing pipelines. Fast autocomplete as you type."
-      },
-      {
-        "lead": "Discover.com Search",
-        "text": "Hybrid vector and BM25 search. Offline test sets measure answer quality."
-      },
-      {
-        "lead": "Discover Global Payments Network Fraud Models",
-        "text": "Encoder-decoder, gated linear recurrence, long-context memory, Transformer, and Word2Vec/Node2Vec models in PyTorch, NumPy, and SciPy."
+        "lead": "Capital One Eno, CapitalOne.com & Discover.com Search",
+        "text": "Eno customer-support assistant using LLMs, AI agents, and NLU models, plus CapitalOne.com and Discover.com site search. Hybrid vector and keyword search with sub-second typeahead, OpenTelemetry, and offline RAG evals."
       }
     ]
   },
@@ -38,29 +26,21 @@ export const roles = [
     "title": "Software Engineering Manager, Infrastructure",
     "org": "Cubic Transportation Systems",
     "url": "https://www.cubic.com",
-    "period": "2021 to 2024",
+    "period": "Oct 2021 to Apr 2024",
     "location": "San Diego, CA",
-    "blurb": "Cloud transit payment systems for NYC MTA, LA Metro, WMATA, BART, SFMTA, and MBTA.",
+    "blurb": "Manager for 18 engineers in the U.S., India, and Germany running cloud transit payment platforms.",
     "bullets": [
       {
         "lead": "WMATA, San Diego MTS & PATCO",
-        "text": "An 18-engineer team across the U.S., India, and Germany. PagerDuty, Prometheus, and Grafana keep transit payments up for millions of riders."
+        "text": "Fare-payment mobile apps and 24/7 payment uptime for millions of bus and rail riders. Monitoring and on-call with Prometheus, Grafana, and PagerDuty."
       },
       {
-        "lead": "NYC MTA OMNY",
-        "text": "Tap-to-pay EMV and Apple Pay fare services on Docker and Kubernetes."
+        "lead": "NYC MTA OMNY, SFMTA & LA Metro TAP",
+        "text": "Tap-to-ride contactless credit card and Apple Pay subway and bus fare systems. Docker and Kubernetes on AWS and Azure with PostgreSQL, Redis, and KEDA autoscaling."
       },
       {
-        "lead": "SFMTA & LA Metro",
-        "text": "Multi-cloud fare services on Kubernetes across AWS and Azure. VPA, HPA, and KEDA handle autoscaling."
-      },
-      {
-        "lead": "BART & Boston MBTA",
-        "text": "Zero-trust service mesh with Istio mTLS, Smallstep private CA, CrowdStrike, and Nessus."
-      },
-      {
-        "lead": "NextBus Umo IQ",
-        "text": "PCI and SOC 1/2 Terraform and GitHub Actions pipelines deploying Python, Java, and Node.js across AWS, Azure, and vSphere."
+        "lead": "BART, Boston MBTA & NextBus Umo IQ",
+        "text": "Transit fare-collection and rider-info platforms protected by zero-trust Istio mTLS, OAuth 2.0, CrowdStrike, and Nessus. PCI-DSS and SOC 1/2 Terraform and GitHub Actions pipelines for Python, Java, and Node.js."
       }
     ]
   },
@@ -68,25 +48,21 @@ export const roles = [
     "title": "Lead Senior Software Engineer",
     "org": "Cubic Transportation Systems",
     "url": "https://www.cubic.com",
-    "period": "2017 to 2021",
+    "period": "May 2017 to Oct 2021",
     "location": "San Diego, CA & Washington, DC",
-    "blurb": "Founding DevOps engineer for demand ML, rider chatbots, and Cubic's cloud fare platform.",
+    "blurb": "First platform engineer on Cubic's cloud transit fare and rider-services platform.",
     "bullets": [
       {
-        "lead": "NextBus",
-        "text": "Real-time bus arrival ML on AWS ECS and Lambda. TensorFlow, PySpark, and Node.js predict arrivals."
-      },
-      {
-        "lead": "Urban Insights",
-        "text": "Transit demand ML and search pipelines on AWS SageMaker, monitored with Prometheus and Grafana."
+        "lead": "NextBus & Urban Insights",
+        "text": "Live bus-arrival predictions showing riders when the next bus is coming, plus transit ridership-demand forecasting. AWS ECS, Lambda, and SageMaker with PySpark, TensorFlow, and Node.js."
       },
       {
         "lead": "Chicago Metra",
-        "text": "Rider chatbot on AWS Lambda, Twilio, and Azure Cognitive Services. Riders check card balances by phone, text, or email."
+        "text": "Commuter-rail ticketing and fare-payment app for riders and conductors, plus a rider-support chatbot for fare-card lookups by phone, SMS, and email. AWS Lambda, Twilio, and Azure Cognitive Services."
       },
       {
-        "lead": "Cubic Transit Fare Payments Platform",
-        "text": "20 legacy Java fare services, now on Kubernetes, Terraform, and Azure CI/CD under PCI, SOC 2, ISO 27001, and SOX."
+        "lead": "Cubic Transit Fare Platform",
+        "text": "Cloud fare-collection platform for transit riders and agencies, migrating 20 legacy Java fare services onto Kubernetes, Helm, Terraform, and Azure CI/CD under PCI-DSS, SOC 2, ISO 27001, and SOX controls."
       }
     ]
   },
@@ -94,21 +70,21 @@ export const roles = [
     "title": "Senior Software Engineer",
     "org": "EPAM Systems",
     "url": "https://www.epam.com",
-    "period": "2015 to 2017",
+    "period": "May 2015 to Apr 2017",
     "location": "Washington, DC",
-    "blurb": "Enterprise search, mortgage appraisal APIs, mobile apps, and AWS systems.",
+    "blurb": "Enterprise and federal software consulting in finance, defense, and retail.",
     "bullets": [
       {
         "lead": "Fannie Mae Collateral Underwriter",
-        "text": "Python REST APIs and an Angular app for home mortgage appraisals."
+        "text": "Residential mortgage appraisal and collateral-risk review app used by lenders. Python REST microservices and an Angular web application."
       },
       {
-        "lead": "Lockheed Martin Intranet Search",
-        "text": "Internal search on Node.js and Python services, running on Docker and Kubernetes."
+        "lead": "Lockheed Martin Intranet",
+        "text": "Internal enterprise search engine for finding company documents. Node.js and Python indexing and search services on Docker and Kubernetes."
       },
       {
-        "lead": "Poison Control (poison.org) & Canadian Tire",
-        "text": "Poison Control apps and Canadian Tire online shopping on AWS. CI/CD and Liquibase update PostgreSQL with zero downtime."
+        "lead": "Poison Control & Canadian Tire",
+        "text": "iOS and Android poison-help mobile apps for the National Capital Poison Center built with Cordova. Canadian Tire online retail store on AWS."
       }
     ]
   }
@@ -116,83 +92,45 @@ export const roles = [
 
 export const education = [
   {
-    "school": "University of Texas at Tyler",
+    "school": "The University of Texas at Tyler",
     "url": "https://www.uttyler.edu",
-    "detail": "Master of Science, Industrial Engineering, 2015"
+    "detail": "Master of Science, Industrial Engineering · 2015"
   },
   {
     "school": "The Pennsylvania State University",
     "url": "https://www.psu.edu",
-    "detail": "Bachelor of Science, Linguistics, 2011"
+    "detail": "Bachelor of Science, Linguistics · 2011"
   },
   {
     "school": "The Pennsylvania State University",
     "url": "https://www.psu.edu",
-    "detail": "Bachelor of Arts, Journalism, 2011"
+    "detail": "Bachelor of Arts, Journalism · 2011"
   }
 ];
 
 export const skills = [
   {
-    "group": "AI & Machine Learning Models",
-    "items": "Discover Global Payments Network Fraud Models; Capital One Eno NLU/intent; CapitalOne.com & Discover.com hybrid search; Radio Index & Radio Whisper; Cubic Urban Insights & NextBus ML",
-    "bullets": [
-      { "lead": "Discover Global Network", "text": "Fraud & gambling ML, feature pipelines, real-time inference" },
-      { "lead": "Capital One Eno", "text": "NLU, entity & intent models, Kubeflow" },
-      { "lead": "CapitalOne.com & Discover.com", "text": "Hybrid vector & BM25 search, ANN/KNN, offline eval" },
-      { "lead": "Radio Index & Radio Whisper", "text": "Custom encoder-decoder speech models, PyTorch, Hugging Face, vLLM, RAG, A2UI" },
-      { "lead": "Discover Global Payments Network Fraud Models", "text": "Custom encoder-decoder, gated RNN, Transformers, Word2Vec, Node2Vec, PyTorch" },
-      { "lead": "Cubic Urban Insights & NextBus", "text": "SageMaker, TensorFlow, PySpark, Azure Cognitive Services" }
-    ]
+    "group": "AI & Machine Learning",
+    "items": "PyTorch, LLMs, AI agents, RAG, vector search, Transformers, TensorFlow, PySpark, Kubeflow, Hugging Face, SageMaker"
   },
   {
-    "group": "Finance, Payments & Banking",
-    "items": "Capital One Databolt tokenization; Discover Global Network fraud ML; NYC MTA OMNY & LA Metro TAP; WMATA, BART, MBTA, SF Muni, MTS, PATCO; Fannie Mae Collateral Underwriter",
-    "bullets": [
-      { "lead": "Capital One Databolt", "text": "Vaultless field-level tokenization, Go, TypeScript" },
-      { "lead": "Discover Global Network", "text": "Prohibited-transaction & gambling fraud scoring ML" },
-      { "lead": "NYC MTA OMNY & LA Metro TAP", "text": "Contactless EMV & Apple Pay fare payments" },
-      { "lead": "WMATA, BART, MBTA, SF Muni & MTS", "text": "PCI-DSS & SOC 1/2 transit payment platforms" },
-      { "lead": "Fannie Mae Collateral Underwriter", "text": "Residential mortgage appraisal APIs" }
-    ]
+    "group": "Payments, Finance & Compliance",
+    "items": "Tokenization, fraud scoring, EMV, Apple Pay, PCI-DSS, SOC 1/2, ISO 27001, SOX"
   },
   {
-    "group": "Platform Infrastructure & Cloud",
-    "items": "LA Metro TAP & NYC MTA OMNY Kubernetes; Cubic transit SaaS Terraform/CI/CD; NextBus & Chicago Metra AWS; Radio Index Rust/Azure ML/Cloudflare Workers",
-    "bullets": [
-      { "lead": "LA Metro TAP & NYC MTA OMNY", "text": "Docker, Kubernetes, KEDA/HPA/VPA, AWS, Azure" },
-      { "lead": "Cubic transit SaaS", "text": "Terraform, Helm, GitHub Actions, Jenkins, Vault, Prometheus, Grafana" },
-      { "lead": "NextBus & Chicago Metra", "text": "AWS ECS, Lambda, CloudFormation, Twilio" },
-      { "lead": "Radio Index", "text": "Rust origin, Azure ML, Dagu, Cloudflare Workers, OpenTelemetry" }
-    ]
+    "group": "Cloud & Platform",
+    "items": "Kubernetes, Docker, AWS, Azure, Terraform, Helm, Argo, GitHub Actions, KEDA"
   },
   {
-    "group": "Architecture & Systems",
-    "items": "Radio Index Rust/A2UI; Capital One & Discover Search; Cubic transit SaaS SRE; Lockheed Martin Intranet; Fannie Mae & EPAM database migrations",
-    "bullets": [
-      { "lead": "Radio Index", "text": "Pure Rust HTTP origin, A2UI agent-driven UI, SQLite, hybrid search" },
-      { "lead": "Capital One & Discover Search", "text": "Lucene, Solr, hybrid indexing, ETL, offline eval" },
-      { "lead": "Cubic transit SaaS", "text": "Distributed microservices, SRE, PagerDuty (18-eng org)" },
-      { "lead": "Lockheed Martin Intranet", "text": "Search, Node.js & Python microservices" },
-      { "lead": "Fannie Mae & EPAM", "text": "Zero-downtime PostgreSQL & Liquibase, Kafka, Redis" }
-    ]
+    "group": "Architecture & Reliability",
+    "items": "Microservices, REST, gRPC, OpenTelemetry, Prometheus, Grafana, PagerDuty"
   },
   {
     "group": "Languages & Data",
-    "items": "Capital One Databolt (Go, TypeScript); PwC, Cubic & EPAM (Python, PyTorch, NumPy, SciPy, SQL, PostgreSQL, Redis, Kafka); Cubic (Java, Node.js); Radio Index (Rust, SQLite)",
-    "bullets": [
-      { "lead": "Capital One Databolt", "text": "Go, TypeScript" },
-      { "lead": "PwC, Cubic & EPAM", "text": "Python, PyTorch, NumPy, SciPy, SQL, PostgreSQL, Redis, Kafka" },
-      { "lead": "Cubic fare platforms", "text": "Java, Liquibase, JavaScript, Node.js" },
-      { "lead": "Radio Index", "text": "Rust, SQLite" }
-    ]
+    "items": "Python, Go, TypeScript, Rust, Java, Node.js, SQL, PostgreSQL, Redis, Kafka"
   },
   {
-    "group": "Security & Compliance",
-    "items": "Cubic transit fleet zero-trust mTLS; PwC & Cubic PCI-DSS, SOC 1/2, ISO 27001, SOX",
-    "bullets": [
-      { "lead": "Cubic transit fleet", "text": "Zero-trust mTLS, Istio, Smallstep CA, Vault, CrowdStrike, Nessus" },
-      { "lead": "PwC & Cubic audits", "text": "PCI-DSS, SOC 1/2, ISO 27001, SOX" }
-    ]
+    "group": "Security",
+    "items": "Zero-trust, Istio mTLS, OAuth 2.0, CrowdStrike, Nessus"
   }
 ];
