@@ -1,7 +1,7 @@
 // Canonical resume data — max 3 bullets per role, 100% parity with resume.tex & public/resume.pdf
 export const roles = [
   {
-    "title": "Lead Software Engineer",
+    "title": "Lead Senior Software Engineer",
     "org": "PwC",
     "url": "https://www.pwc.com",
     "period": "Sep 2024 to Present",
