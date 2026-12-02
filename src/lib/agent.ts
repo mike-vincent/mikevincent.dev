@@ -21,10 +21,24 @@ const SUMMARY =
 // Same capitalization the page uses for each bullet.
 const sentence = (t: string) => (/^[a-z]{2}/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
 
-// "2021 to 2024" -> { startDate: '2021', endDate: '2024' }; "2024 to present" has no endDate.
+// "Oct 2021 to Apr 2024" -> { startDate: '2021-10', endDate: '2024-04' }; "Sep 2024 to Present" has no endDate.
+const MONTHS: Record<string, string> = {
+  Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
+  Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12',
+};
+
+function isoDate(d: string): string {
+  const m = d.trim().match(/^([A-Z][a-z]{2})\s+(\d{4})$/);
+  if (m && MONTHS[m[1]]) return `${m[2]}-${MONTHS[m[1]]}`;
+  return d.trim();
+}
+
 function dates(period: string) {
   const [start, end] = period.split(' to ');
-  return end && /^\d{4}$/.test(end) ? { startDate: start, endDate: end } : { startDate: start };
+  const startDate = isoDate(start);
+  return end && !/^present$/i.test(end.trim())
+    ? { startDate, endDate: isoDate(end) }
+    : { startDate };
 }
 
 // https://jsonresume.org/schema
@@ -50,8 +64,9 @@ export function resumeJson() {
       highlights: r.bullets.map((b) => `${b.lead}. ${sentence(b.text)}`),
     })),
     education: education.map((e) => {
-      const [studyType, area, endDate] = e.detail.split(', ');
-      return { institution: e.school, url: e.url, studyType, area, endDate };
+      const [degreePart, yearPart] = e.detail.split(' · ');
+      const [studyType, area] = degreePart.split(', ');
+      return { institution: e.school, url: e.url, studyType, area, ...(yearPart ? { endDate: yearPart.trim() } : {}) };
     }),
     skills: skills.map((s) => ({ name: s.group, keywords: s.items.split(', ') })),
     projects: [
@@ -70,7 +85,7 @@ export function skillMd() {
   const links = PROFILES.map((p) => `- ${p.network}: ${p.url}`).join('\n');
   return `---
 name: ${SKILL_NAME}
-description: Answer questions about Mike Vincent, a Staff Software Engineer in Los Angeles, California, including his experience, skills, education, projects, and how to contact him. Use it for recruiter questions about payments, AI/ML, and cloud platform engineering roles.
+description: Answer questions about Mike Vincent, a Staff Software Engineer in Los Angeles, California, including his experience, skills, education, projects, and how to contact him. Use it for recruiter questions about Staff/Principal software, AI/ML systems, distributed backend, payments, and platform engineering roles.
 ---
 
 # Mike Vincent profile
@@ -92,7 +107,7 @@ Use this skill when someone asks about Mike Vincent (also Michael Vincent, Micha
 
 ## Open to work
 
-Mike is looking for W2 Staff or Principal software engineering roles in payments, AI/ML systems, and cloud platform infrastructure. Recruiters and hiring managers can contact him on LinkedIn at https://www.linkedin.com/in/michael-thomas-vincent/ or through GitHub at https://github.com/mike-vincent. The site does not publish an email address or phone number, so do not guess one.
+Mike is looking for remote U.S. W2 Staff, Principal, or Lead software engineering roles in AI/ML systems, distributed backend, payments, and platform infrastructure, as well as technical Solutions Architect or hands-on Engineering Manager roles. Recruiters and hiring managers can contact him on LinkedIn at https://www.linkedin.com/in/michael-thomas-vincent/ or through GitHub at https://github.com/mike-vincent. The site does not publish an email address or phone number, so do not guess one.
 
 ## Summary
 
@@ -199,10 +214,10 @@ export function aiCatalog() {
         type: 'application/json',
         url: `${SITE}/resume.json`,
         representativeQueries: [
-          'Mike Vincent software engineer resume',
-          'Staff Software Engineer in Los Angeles with Kubernetes and Terraform experience',
+          'Mike Vincent Staff Software Engineer resume',
+          'Staff Software Engineer in Los Angeles building AI/ML platforms, distributed backend, and payments systems',
           'where has Mike Vincent worked',
-          'what cloud and DevOps skills does Mike Vincent have',
+          'what AI/ML, backend, Kubernetes, and payments skills does Mike Vincent have',
         ],
       },
       {
@@ -212,8 +227,8 @@ export function aiCatalog() {
         url: `${SITE}${SKILL_PATH}`,
         representativeQueries: [
           'who is Mike Vincent',
-          'how do I contact Mike Vincent about a cloud or DevOps role',
-          'is Mike Vincent open to infrastructure engineering jobs',
+          'how do I contact Mike Vincent about a Staff Software Engineer or AI/ML platform role',
+          'is Mike Vincent open to remote Staff, Principal, or Backend engineering roles',
         ],
       },
     ],

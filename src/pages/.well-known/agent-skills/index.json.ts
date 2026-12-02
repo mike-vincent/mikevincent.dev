@@ -10,7 +10,7 @@ export const GET: APIRoute = () =>
       {
         name: SKILL_NAME,
         type: 'skill-md',
-        description: 'Answer questions about Mike Vincent, a Staff Software Engineer in Los Angeles: experience, skills, education, projects, and how to contact him.',
+        description: 'Answer questions about Mike Vincent, a Staff Software Engineer in Los Angeles building AI/ML platforms, distributed backend systems, Kubernetes, and payments infrastructure.',
         url: `${SITE}${SKILL_PATH}`,
         digest: 'sha256:' + createHash('sha256').update(skillMd(), 'utf8').digest('hex'),
       },

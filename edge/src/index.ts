@@ -16,15 +16,15 @@ const site: AgentSite = {
   domain: 'mikevincent.dev',
   name: 'Mike Vincent',
   slug: 'mikevincent',
-  description: 'Mike Vincent is a Staff Software Engineer in Los Angeles working in cloud, DevOps, infrastructure, payments and AI/ML. He is looking for W2 software engineering roles in cloud, DevOps and infrastructure.',
+  description: 'Mike Vincent is a Staff Software Engineer in Los Angeles building AI/ML platforms, distributed backend systems, Kubernetes, and payments infrastructure. He is open to remote U.S. W2 Staff, Principal, or Lead software engineering roles in AI/ML systems, distributed backend, payments, and platform engineering.',
   contact: 'https://www.linkedin.com/in/michael-thomas-vincent/',
   skillName: 'mike-vincent-profile',
-  skillDescription: 'Answer questions about Mike Vincent: experience, skills, projects, and how to contact him.',
+  skillDescription: 'Answer questions about Mike Vincent, a Staff Software Engineer in Los Angeles building AI/ML platforms, distributed backend systems, Kubernetes, and payments infrastructure.',
   skillBody: 'See https://mikevincent.dev/.well-known/agent-skills/mike-vincent-profile/SKILL.md',
   queries: [
-    'Mike Vincent software engineer resume',
-    'what cloud and DevOps skills does Mike Vincent have',
-    'how do I contact Mike Vincent about an infrastructure role',
+    'Mike Vincent Staff Software Engineer resume',
+    'what AI/ML, distributed backend, Kubernetes, and payments skills does Mike Vincent have',
+    'how do I contact Mike Vincent about a Staff Software Engineer or AI/ML platform role',
   ],
   tools: [
     {

@@ -94,7 +94,7 @@ export const GET: APIRoute = async () => {
               children: 'Staff Software Engineer',
             },
           },
-          // Row 3: Payments ■ AI/ML ■ Cloud
+          // Row 3: AI/ML ■ Backend ■ Payments ■ U.S. Citizen
           {
             type: 'div',
             props: {
@@ -111,11 +111,11 @@ export const GET: APIRoute = async () => {
                 flexShrink: 0,
               },
               children: [
-                { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'Payments' } },
-                { type: 'div' as const, props: { style: { width: 10, height: 10, backgroundColor: 'rgba(255,255,255,0.95)', flexShrink: 0, borderRadius: 1 } } },
                 { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'AI/ML' } },
                 { type: 'div' as const, props: { style: { width: 10, height: 10, backgroundColor: 'rgba(255,255,255,0.95)', flexShrink: 0, borderRadius: 1 } } },
-                { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'Cloud' } },
+                { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'Backend' } },
+                { type: 'div' as const, props: { style: { width: 10, height: 10, backgroundColor: 'rgba(255,255,255,0.95)', flexShrink: 0, borderRadius: 1 } } },
+                { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'Payments' } },
                 { type: 'div' as const, props: { style: { width: 10, height: 10, backgroundColor: 'rgba(255,255,255,0.95)', flexShrink: 0, borderRadius: 1 } } },
                 { type: 'span' as const, props: { style: { whiteSpace: 'nowrap' as const }, children: 'U.S. Citizen' } },
               ],
