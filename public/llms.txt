@@ -1,8 +1,8 @@
 # Mike Vincent
 
-> Mike Vincent is a Staff Software Engineer in Los Angeles, California (U.S. Citizen) working in banking, payments, infrastructure, and AI/ML. He builds fraud and risk models for the Discover Global Network, search for Discover.com and CapitalOne.com, and fare-payment platforms for five US transit agencies.
+> Mike Vincent is a Staff Software Engineer in Los Angeles, California (U.S. Citizen) building AI/ML platforms, distributed backend systems, multi-cloud Kubernetes, and regulated payment platforms. On the Capital One and Discover AIML Platform at PwC, he builds Go/Kafka feature services for real-time fraud models, vaultless card-tokenization APIs, and hybrid vector/BM25 search powering Eno AI agents and site search.
 
-He has worked as an engineering manager and staff engineer at companies including PwC, Capital One, Discover, and Fannie Mae, and writes about Python, programming, and technology leadership in the "Quark's Outlines" series.
+He previously managed and mentored 18 engineers running cross-agency U.S. transit payment platforms at Cubic Transportation Systems, built enterprise and federal systems at EPAM Systems, and writes about Python and engineering in the "Quark's Outlines" series.
 
 ## Site
 
