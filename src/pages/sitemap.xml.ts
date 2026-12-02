@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 const SITE = 'https://mikevincent.dev';
-const LASTMOD = '2026-10-20';
+const LASTMOD = new Date().toISOString().slice(0, 10);
 
 export const GET: APIRoute = () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
