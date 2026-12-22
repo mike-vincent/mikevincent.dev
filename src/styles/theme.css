@@ -1,12 +1,14 @@
-@import "tailwindcss";
-/* Skip unstyled agent markup and unused UI primitives from utility scanning. */
-@source not "../components/site/AgentDiscovery.astro";
-@source not "../components/ui";
+/* ==========================================================================
+   Vanilla Primer Design System for mikevincent.dev
+   Zero external Primer imports — hand-authored vanilla CSS modeled after
+   GitHub Primer Primitives (high-contrast neutral ink, 6px control geometry,
+   Primer buttons/labels/segmented control, focus outlines) while keeping
+   Mike's preserved accent colors, borderless resting controls, and clean
+   editorial resume layout.
+   ========================================================================== */
 
-@custom-variant dark (&:is(.dark *));
-
-/* Material Symbols Outlined, only the contrast, dark_mode, download and light_mode icons.
-   Saved from Google Fonts so the icons load from this site without a render-blocking request. */
+/* Material Symbols Outlined (subset: contrast, dark_mode, download, light_mode)
+   Self-hosted so icons render with zero third-party requests. */
 @font-face {
   font-family: 'Material Symbols Outlined';
   font-style: normal;
@@ -15,234 +17,1037 @@
   src: url(/fonts/material-symbols-outlined.woff2) format('woff2');
 }
 
-@layer components {
-  .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined';
-    font-weight: normal;
-    font-style: normal;
-    font-size: 24px;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-block;
-    white-space: nowrap;
-    word-wrap: normal;
-    direction: ltr;
-    -webkit-font-feature-settings: 'liga';
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Complete Apple HIG + WAI-ARIA button states: default, hover, active, focus-visible, disabled */
-  .btn-primary {
-    background-color: var(--tint-bg);
-    color: #ffffff;
-    transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
-  }
-  .btn-primary:hover { background-color: var(--tint-bg-hover); }
-  .btn-primary:active { background-color: var(--tint-bg-active); transform: scale(0.98); }
-  .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--tint); }
-  .btn-primary:disabled, .btn-primary[aria-disabled="true"] { pointer-events: none; opacity: 0.45; }
-
-  .btn-secondary {
-    background-color: var(--secondary);
-    color: var(--foreground);
-    box-shadow: inset 0 0 0 1px var(--border);
-    transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
-  }
-  .btn-secondary:hover { background-color: var(--accent); }
-  .btn-secondary:active { background-color: var(--accent-active); transform: scale(0.98); }
-  .btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--tint); }
-  .btn-secondary:disabled, .btn-secondary[aria-disabled="true"] { pointer-events: none; opacity: 0.45; }
-
-  .btn-ghost {
-    transition: background-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
-  }
-  .btn-ghost:hover { background-color: var(--accent); }
-  .btn-ghost:active { background-color: var(--accent-active); transform: scale(0.97); }
-  .btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--tint); }
-  .btn-ghost:disabled, .btn-ghost[aria-disabled="true"] { pointer-events: none; opacity: 0.45; }
-
-  .tab-pill {
-    transition: background-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
-  }
-  .tab-pill:active { transform: scale(0.98); }
-  .tab-pill:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--secondary), 0 0 0 4px var(--tint); }
-  .tab-pill:disabled, .tab-pill[aria-disabled="true"] { pointer-events: none; opacity: 0.45; }
-}
-
+/* --------------------------------------------------------------------------
+   Primer Design Tokens — High-Contrast Light (default) & Dark (.dark)
+   -------------------------------------------------------------------------- */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: #000000;
-  --card: oklch(1 0 0);
-  --card-foreground: #000000;
-  --popover: oklch(1 0 0);
-  --popover-foreground: #000000;
-  --primary: #000000;
-  --primary-foreground: #ffffff;
-  --secondary: #e8e8ed;
-  --secondary-foreground: #000000;
-  --muted: #e8e8ed;
-  --muted-foreground: #3a3a40;
-  --accent: #dcdce2;
-  --accent-active: #ceced6;
-  --accent-foreground: #000000;
-  --tint: #0066cc;
-  --tint-bg: #0066cc;
-  --tint-bg-hover: #0055b3;
-  --tint-bg-active: #004494;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: rgba(0, 0, 0, 0.14);
-  --separator: rgba(0, 0, 0, 0.14);
-  --chevron: rgba(60, 60, 67, 0.55);
-  --input: rgba(0, 0, 0, 0.16);
-  --ring: #0066cc;
+  color-scheme: light;
+
+  /* Typography — Primer sans-serif stack & legible editorial scale */
+  --fontStack-sansSerif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --fontStack-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-display: 3rem;
+  --text-title-1: 2.5rem;
+  --text-title-2: 1.75rem;
+  --text-title-3: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.8125rem;
+
+  /* Geometry — Primer 6px control radius & focus width */
+  --borderRadius-small: 4px;
+  --borderRadius-medium: 6px;
+  --borderRadius-large: 10px;
+  --borderRadius-full: 9999px;
+  --borderWidth-thin: 1px;
+  --borderWidth-thick: 2px;
+
+  /* Layout */
+  --container-width: 816px;
+  --header-height: 60px;
+
+  /* Surfaces — Primer light neutral scale */
+  --bgColor-default: #ffffff;
+  --bgColor-muted: #f6f8fa;
+  --bgColor-inset: #eff2f5;
+  --bgColor-disabled: #eff2f5;
+
+  /* Foregrounds — Primer high-contrast light neutral ink (15.9:1 / 10.5:1) */
+  --fgColor-default: #1f2328;
+  --fgColor-muted: #393f46;
+  --fgColor-subtle: #454c54;
+  --fgColor-onEmphasis: #ffffff;
+  --fgColor-disabled: #656d76;
+
+  /* Borders & Hairlines — Primer light neutral scale */
+  --borderColor-default: #d1d9e0;
+  --borderColor-muted: #dce2e8;
+  --borderColor-emphasis: #656d76;
+  --borderColor-translucent: rgba(31, 35, 40, 0.14);
+
+  /* Accent — Mike's preserved light accent palette */
+  --accent-fg: #0066cc;
+  --accent-emphasis: #0066cc;
+  --accent-emphasis-hover: #0055b3;
+  --accent-emphasis-active: #004494;
+  --accent-muted: rgba(0, 102, 204, 0.1);
+  --accent-border-muted: rgba(0, 102, 204, 0.4);
+
+  --fgColor-accent: var(--accent-fg);
+  --fgColor-link: var(--accent-fg);
+  --bgColor-accent-emphasis: var(--accent-emphasis);
+  --borderColor-accent-muted: var(--accent-border-muted);
+  --focus-outlineColor: var(--accent-fg);
+
+  /* Controls & Buttons — Primer neutral fills (borderless at rest) */
+  --control-bgColor-rest: #eff2f5;
+  --control-bgColor-hover: #e6eaef;
+  --control-bgColor-active: #dae0e7;
+  --control-fgColor-rest: #1f2328;
+  --control-transparent-bgColor-hover: #eff2f5;
+  --control-transparent-bgColor-active: #e6eaef;
+
+  --button-default-fgColor-rest: var(--control-fgColor-rest);
+  --button-default-bgColor-rest: var(--control-bgColor-rest);
+  --button-default-bgColor-hover: var(--control-bgColor-hover);
+  --button-default-bgColor-active: var(--control-bgColor-active);
+
+  --button-primary-fgColor-rest: var(--fgColor-onEmphasis);
+  --button-primary-bgColor-rest: var(--accent-emphasis);
+  --button-primary-bgColor-hover: var(--accent-emphasis-hover);
+  --button-primary-bgColor-active: var(--accent-emphasis-active);
+
+  --shadow-segment-active: 0 1px 2px rgba(31, 35, 40, 0.08);
+  --avatar-shadow: 0 0 0 1px var(--borderColor-translucent);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.88);
+  --icon-tile-bg: #ffffff;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --card: #1c1c1e;
-  --card-foreground: #f5f5f7;
-  --popover: #1c1c1e;
-  --popover-foreground: #f5f5f7;
-  --primary: #f5f5f7;
-  --primary-foreground: #000000;
-  --secondary: #26262a;
-  --secondary-foreground: #f5f5f7;
-  --muted: #26262a;
-  --muted-foreground: #d4d4da;
-  --accent: #36363c;
-  --accent-active: #46464e;
-  --accent-foreground: #f5f5f7;
-  --tint: #40a6ff;
-  --tint-bg: #0071e3;
-  --tint-bg-hover: #0077ed;
-  --tint-bg-active: #005bb5;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.18);
-  --separator: rgba(255, 255, 255, 0.16);
-  --chevron: rgba(235, 235, 245, 0.6);
-  --input: rgba(255, 255, 255, 0.2);
-  --ring: #40a6ff;
+  color-scheme: dark;
+
+  /* Surfaces — Primer dark neutral scale */
+  --bgColor-default: #0d1117;
+  --bgColor-muted: #151b23;
+  --bgColor-inset: #151b23;
+  --bgColor-disabled: #212830;
+
+  /* Foregrounds — Primer high-contrast dark neutral ink (17.5:1 / 13.1:1) */
+  --fgColor-default: #f0f6fc;
+  --fgColor-muted: #d1d7e0;
+  --fgColor-subtle: #b7bdc8;
+  --fgColor-onEmphasis: #ffffff;
+  --fgColor-disabled: #8b949e;
+
+  /* Borders & Hairlines — Primer dark neutral scale */
+  --borderColor-default: #3d444d;
+  --borderColor-muted: #2a313c;
+  --borderColor-emphasis: #8b949e;
+  --borderColor-translucent: rgba(240, 246, 252, 0.16);
+
+  /* Accent — Mike's preserved dark accent palette */
+  --accent-fg: #40a6ff;
+  --accent-emphasis: #0071e3;
+  --accent-emphasis-hover: #0077ed;
+  --accent-emphasis-active: #005bb5;
+  --accent-muted: rgba(64, 166, 255, 0.14);
+  --accent-border-muted: rgba(64, 166, 255, 0.45);
+
+  /* Controls & Buttons — Primer dark neutral fills (borderless at rest) */
+  --control-bgColor-rest: #212830;
+  --control-bgColor-hover: #2a313c;
+  --control-bgColor-active: #343d4a;
+  --control-fgColor-rest: #f0f6fc;
+  --control-transparent-bgColor-hover: #212830;
+  --control-transparent-bgColor-active: #2a313c;
+
+  --shadow-segment-active: 0 1px 2px rgba(1, 4, 9, 0.45);
+  --avatar-shadow: 0 0 0 1px var(--borderColor-translucent);
+  --header-bg-scrolled: rgba(13, 17, 23, 0.88);
+  --icon-tile-bg: #ffffff;
 }
 
-@theme inline {
-  --spacing-42: 10.5rem;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-tint: var(--tint);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-separator: var(--separator);
-  --color-chevron: var(--chevron);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --font-sans: "SF Pro Text", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: "SF Pro Display", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  /* Timer Fantasy / Apple Editorial Document Typography Scale */
-  --text-display-md: 3rem;
-  --text-display-md--line-height: 1.08365;
-  --text-display-md--letter-spacing: -0.003em;
-
-  --text-large-title: 2rem;
-  --text-large-title--line-height: 1.125;
-  --text-large-title--letter-spacing: 0.004em;
-
-  --text-title-1: 2.5rem;
-  --text-title-1--line-height: 1.1;
-  --text-title-1--letter-spacing: 0em;
-
-  --text-title-2: 1.75rem;
-  --text-title-2--line-height: 1.14286;
-  --text-title-2--letter-spacing: 0.007em;
-
-  --text-title-3: 1.1875rem;
-  --text-title-3--line-height: 1.21053;
-  --text-title-3--letter-spacing: 0.012em;
-
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.47059;
-  --text-body--letter-spacing: -0.022em;
-
-  --text-subhead: 0.9375rem;
-  --text-subhead--line-height: 1.4667;
-  --text-subhead--letter-spacing: -0.01em;
-
-  --text-footnote: 0.8125rem;
-  --text-footnote--line-height: 1.3846;
-  --text-footnote--letter-spacing: 0em;
+/* --------------------------------------------------------------------------
+   Base & Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@layer base {
-  * { border-color: var(--border); }
-  html {
-    overflow-x: clip;
-    scrollbar-gutter: stable;
-    font-optical-sizing: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+html {
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  background-color: var(--bgColor-default);
+  color: var(--fgColor-default);
+  font-family: var(--fontStack-sansSerif);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.47059;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: var(--fgColor-link);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Accessibility utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-accent-emphasis);
+  color: var(--fgColor-onEmphasis);
+  font-size: var(--text-subhead);
+  font-weight: 600;
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+}
+
+/* --------------------------------------------------------------------------
+   Primer Buttons (.btn, .btn-primary, .btn-invisible, .btn-sm, .btn-icon)
+   Borderless at rest, 6px Primer radius, crisp hover/active/focus-visible
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: var(--text-subhead);
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  user-select: none;
+  appearance: none;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--button-default-fgColor-rest);
+  background-color: var(--button-default-bgColor-rest);
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+  transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+  transition-property: color, background-color;
+}
+
+.btn:hover {
+  background-color: var(--button-default-bgColor-hover);
+  text-decoration: none;
+  transition-duration: 100ms;
+}
+
+.btn:active {
+  background-color: var(--button-default-bgColor-active);
+  transition: none;
+}
+
+.btn:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+  color: var(--fgColor-disabled);
+  background-color: var(--bgColor-disabled);
+}
+
+.btn-icon-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--fgColor-subtle);
+  transition: color 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.btn:hover .btn-icon-svg {
+  color: var(--fgColor-default);
+}
+
+.btn-primary {
+  color: var(--button-primary-fgColor-rest);
+  background-color: var(--button-primary-bgColor-rest);
+}
+
+.btn-primary:hover {
+  color: var(--button-primary-fgColor-rest);
+  background-color: var(--button-primary-bgColor-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--button-primary-bgColor-active);
+}
+
+.btn-primary:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.btn-invisible {
+  color: var(--fgColor-muted);
+  background-color: transparent;
+}
+
+.btn-invisible:hover {
+  color: var(--fgColor-default);
+  background-color: var(--control-transparent-bgColor-hover);
+}
+
+.btn-invisible:active {
+  background-color: var(--control-transparent-bgColor-active);
+}
+
+.btn-accent {
+  color: var(--fgColor-accent);
+}
+
+.btn-accent:hover {
+  color: var(--fgColor-accent);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 10px;
+  gap: 6px;
+  font-size: var(--text-subhead);
+  line-height: 20px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+    padding: 10px 18px;
   }
-  [id] { scroll-margin-top: 60px; }
-  body {
-    overflow-x: clip;
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
-    letter-spacing: var(--text-body--letter-spacing);
-    font-weight: 400;
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .btn-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
   }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* --------------------------------------------------------------------------
+   Primer Label (.Label) — borderless neutral pill tags, high-contrast ink
+   -------------------------------------------------------------------------- */
+.Label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: var(--text-footnote);
+  font-weight: 500;
+  line-height: 1.3846;
+  white-space: nowrap;
+  color: var(--fgColor-default);
+  background-color: var(--control-bgColor-rest);
+  border: 0;
+  border-radius: var(--borderRadius-full);
 }
 
-/* Remove trailing bottom hairline on the bottom-left item of even 2-column plain lists */
+/* --------------------------------------------------------------------------
+   Primer SegmentedControl (role="tablist") — borderless track, 6px Primer radius
+   -------------------------------------------------------------------------- */
+.SegmentedControl {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  width: 224px;
+  flex-shrink: 0;
+  padding: 4px;
+  background-color: var(--control-bgColor-rest);
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+}
+
+.SegmentedControl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  font-size: var(--text-subhead);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--fgColor-muted);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--borderRadius-small);
+  transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+  transition-property: color, background-color, box-shadow;
+}
+
+.SegmentedControl-btn:hover:not([aria-selected="true"]) {
+  color: var(--fgColor-default);
+}
+
+.SegmentedControl-btn[aria-selected="true"] {
+  color: var(--fgColor-accent);
+  font-weight: 600;
+  background-color: var(--bgColor-default);
+  box-shadow: var(--shadow-segment-active);
+}
+
+.SegmentedControl-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .SegmentedControl-btn {
+    height: 38px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Site Shell: Sticky Header, Main Container, Footer
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-color: transparent;
+  border-bottom: var(--borderWidth-thin) solid transparent;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--bgColor-default);
+  border-bottom-color: var(--borderColor-default);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header.is-scrolled {
+    background-color: var(--header-bg-scrolled);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--header-height);
+  width: 100%;
+  padding: 0 16px;
+}
+
+.header-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 auto;
+  border-radius: var(--borderRadius-medium);
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.header-identity.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.header-identity:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.header-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--borderRadius-full);
+  background-color: var(--bgColor-muted);
+  box-shadow: var(--avatar-shadow);
+}
+
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-identity-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-identity-name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fgColor-default);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-identity-role {
+  font-size: var(--text-footnote);
+  line-height: 1.3;
+  color: var(--fgColor-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.site-main {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-footer {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.site-footer-inner {
+  padding-top: 24px;
+  border-top: var(--borderWidth-thin) solid var(--borderColor-muted);
+  font-size: var(--text-footnote);
+  color: var(--fgColor-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Hero & Engineering Role Tags
+   -------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0 36px;
+}
+
+.hero-avatar {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: var(--borderRadius-full);
+  object-fit: cover;
+  box-shadow: var(--avatar-shadow);
+}
+
+.hero-name {
+  margin-top: 28px;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.125;
+  letter-spacing: -0.015em;
+  color: var(--fgColor-default);
+}
+
+.hero-role {
+  margin-top: 4px;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fgColor-muted);
+}
+
+.hero-tagline {
+  margin-top: 20px;
+  max-width: 40ch;
+  font-size: 1.1875rem;
+  line-height: 1.42;
+  color: var(--fgColor-muted);
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.roles-strip {
+  padding: 16px 0;
+}
+
+.roles-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   About, Sections & Editorial Resume Layout
+   -------------------------------------------------------------------------- */
+.about-block {
+  padding-top: 32px;
+}
+
+.about-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.about-heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--fgColor-default);
+}
+
+.about-copy {
+  margin-top: 16px;
+  max-width: 48rem;
+  font-size: var(--text-body);
+  line-height: 1.4706;
+  color: var(--fgColor-muted);
+}
+
+.about-location {
+  margin-top: 12px;
+  font-size: var(--text-subhead);
+  line-height: 1.47;
+  color: var(--fgColor-muted);
+}
+
+.site-section {
+  padding: 40px 0;
+}
+
+.site-section--first {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fgColor-default);
+}
+
+/* Resume Experience Rows */
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resume-bullets {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-bullet {
+  display: flex;
+  gap: 10px;
+  font-size: var(--text-subhead);
+  line-height: 1.4667;
+  color: var(--fgColor-muted);
+}
+
+.resume-bullet-dot {
+  width: 4px;
+  height: 4px;
+  margin-top: 10px;
+  flex-shrink: 0;
+  border-radius: var(--borderRadius-full);
+  background-color: var(--borderColor-emphasis);
+}
+
+.resume-bullet-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-bullet-lead {
+  font-weight: 600;
+  color: var(--fgColor-default);
+}
+
+/* 2-Column Editorial Grids (Skills, Education) */
+.editorial-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 32px;
+}
+
+.skill-group-title {
+  font-size: var(--text-title-3);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fgColor-default);
+}
+
+.skill-group-items {
+  margin-top: 8px;
+  font-size: var(--text-subhead);
+  line-height: 1.4667;
+  color: var(--fgColor-muted);
+}
+
+/* Shared Row Component (Resume Experience, Education, Portfolio) */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-radius: var(--borderRadius-medium);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.row:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.row-icon-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--borderRadius-medium);
+}
+
+.row-icon-link:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.row-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 4px;
+  object-fit: contain;
+  background-color: var(--icon-tile-bg);
+  border: var(--borderWidth-thin) solid var(--borderColor-muted);
+  border-radius: var(--borderRadius-medium);
+  transition: border-color 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.row-icon-link:hover .row-icon,
+a.row:hover .row-icon,
+a.plain-row:hover .row-icon {
+  border-color: var(--borderColor-accent-muted);
+}
+
+.row-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+.row-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fgColor-default);
+  transition: color 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+a.row:hover .row-title,
+a.plain-row:hover .row-title {
+  color: var(--fgColor-accent);
+}
+
+.row-meta {
+  font-size: var(--text-footnote);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3846;
+  color: var(--fgColor-subtle);
+}
+
+.row-desc {
+  font-size: var(--text-subhead);
+  line-height: 1.4667;
+  color: var(--fgColor-muted);
+}
+
+/* Portfolio 2-Column Plain List Rows (Primer hairline separators) */
+.plain-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: -14px 0;
+}
+
+.plain-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+  border-radius: var(--borderRadius-medium);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.plain-row:focus-visible {
+  outline: var(--borderWidth-thick) solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.plain-row-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  padding: 14px 0;
+  border-bottom: var(--borderWidth-thin) solid var(--borderColor-muted);
+}
+
+.plain-list-grid > li:last-child .plain-row-content {
+  border-bottom-width: 0;
+}
+
+.plain-row-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--fgColor-subtle);
+  transition: color 80ms cubic-bezier(0.33, 1, 0.68, 1), transform 80ms ease;
+}
+
+a.plain-row:hover .plain-row-chevron {
+  color: var(--fgColor-accent);
+  transform: translateX(1px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (sm: 640px / 40rem, md: 768px / 48rem)
+   -------------------------------------------------------------------------- */
 @media (min-width: 40rem) {
-  .plain-list-grid > li:nth-last-child(2):nth-child(odd) > a > span:last-child,
-  .plain-list-grid > li:nth-last-child(2):nth-child(odd) > div > span:last-child {
+  .site-header-inner {
+    padding: 0 24px;
+  }
+
+  .site-main,
+  .site-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  .hero-avatar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hero-name {
+    font-size: var(--text-title-1);
+  }
+
+  .hero-role {
+    font-size: 1.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.3125rem;
+  }
+
+  .about-block {
+    padding-top: 40px;
+  }
+
+  .about-heading {
+    font-size: 2rem;
+  }
+
+  .SegmentedControl {
+    width: 240px;
+  }
+
+  .section-heading {
+    font-size: var(--text-title-2);
+  }
+
+  .row-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .editorial-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plain-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  /* Remove trailing bottom hairline on bottom-left item of even 2-column plain lists */
+  .plain-list-grid > li:nth-last-child(2):nth-child(odd) .plain-row-content {
     border-bottom-width: 0;
   }
 }
 
+@media (min-width: 48rem) {
+  .hero-name {
+    font-size: var(--text-display);
+  }
+
+  .about-heading {
+    font-size: var(--text-title-1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion & Forced Colors Accessibility
+   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .btn-primary:active, .btn-secondary:active, .btn-ghost:active, .tab-pill:active {
+
+  a.plain-row:hover .plain-row-chevron {
     transform: none;
   }
 }
 
 @media (forced-colors: active) {
-  .btn-primary, .btn-secondary, .btn-ghost, .tab-pill {
+  .btn,
+  .SegmentedControl,
+  .SegmentedControl-btn[aria-selected="true"],
+  .Label {
     border: 1px solid ButtonText;
   }
-  .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-ghost:focus-visible, .tab-pill:focus-visible {
+
+  .btn:focus-visible,
+  .SegmentedControl-btn:focus-visible,
+  a.row:focus-visible,
+  a.plain-row:focus-visible,
+  .header-identity:focus-visible,
+  .row-icon-link:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
