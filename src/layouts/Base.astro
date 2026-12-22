@@ -9,7 +9,7 @@ const ogImage = image || 'https://mikevincent.dev/og.png';
 const canonical = new URL(path, 'https://mikevincent.dev');
 ---
 <!doctype html>
-<html lang="en-US" class="scroll-smooth">
+<html lang="en-US">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,7 +31,7 @@ const canonical = new URL(path, 'https://mikevincent.dev');
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
   <script is:inline>
     (function () {
       const ICONS = { system: 'contrast', light: 'light_mode', dark: 'dark_mode' };
@@ -42,7 +42,7 @@ const canonical = new URL(path, 'https://mikevincent.dev');
         const dark = mode === 'dark' || (mode === 'system' && mq.matches);
         document.documentElement.classList.toggle('dark', dark);
         document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-          m.content = dark ? '#000000' : '#ffffff';
+          m.content = dark ? '#0d1117' : '#ffffff';
         });
         const btn = document.getElementById('theme-toggle');
         if (btn) {
@@ -62,35 +62,34 @@ const canonical = new URL(path, 'https://mikevincent.dev');
   <AgentDiscovery />
   <slot name="head" />
 </head>
-<body class="min-h-svh bg-background text-foreground">
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:inline-flex focus:h-11 focus:items-center focus:rounded-[12px] focus:bg-tint focus:px-4 focus:text-subhead focus:font-medium focus:text-white focus:outline-none">
+<body>
+  <a href="#main-content" class="sr-only skip-link">
     Skip to main content
   </a>
-  <header id="site-header" class="sticky top-0 z-50 w-full border-b border-transparent bg-background/80 backdrop-blur-md transition-colors duration-200 supports-[backdrop-filter]:bg-background/60">
-    <div class="flex h-[60px] w-full items-center gap-2 px-4 sm:gap-3 sm:px-6">
-      <a id="header-inline-title" href="/" class="flex min-h-11 min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-md -translate-y-2 opacity-0 invisible pointer-events-none transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-tint focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-        <span class="relative flex size-9 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-border">
-          <img src="/assets/images/headshot-108.webp" alt="Mike Vincent" width="36" height="36" decoding="async" class="aspect-square size-full object-cover" />
+  <header id="site-header" class="site-header">
+    <div class="site-header-inner">
+      <a id="header-inline-title" href="/" class="header-identity">
+        <span class="header-avatar">
+          <img src="/assets/images/headshot-108.webp" alt="Mike Vincent" width="32" height="32" decoding="async" />
         </span>
-        <span class="flex min-w-0 flex-col">
-          <span class="truncate text-body font-semibold text-foreground">Mike Vincent</span>
-          <span class="truncate text-footnote text-muted-foreground">Staff Software Engineer</span>
+        <span class="header-identity-text">
+          <span class="header-identity-name">Mike Vincent</span>
+          <span class="header-identity-role">Staff Software Engineer</span>
         </span>
       </a>
-      <nav aria-label="Header actions" class="flex shrink-0 items-center gap-1.5">
-        <button id="theme-toggle" type="button" aria-label="System theme" title="System theme"
-          class="btn-ghost inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground cursor-pointer">
-          <span class="material-symbols-outlined theme-icon text-[18px]" aria-hidden="true">contrast</span>
+      <nav aria-label="Header actions" class="header-actions">
+        <button id="theme-toggle" type="button" aria-label="System theme" title="System theme" class="btn btn-invisible btn-icon">
+          <span class="material-symbols-outlined theme-icon" aria-hidden="true">contrast</span>
         </button>
-        <a href="/#resume" class="btn-primary inline-flex h-10 items-center rounded-[12px] px-4 text-subhead font-medium whitespace-nowrap shadow-xs">See Resume</a>
+        <a href="/#resume" class="btn btn-primary">See Resume</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="mx-auto max-w-[816px] px-5 sm:px-6"><slot /></main>
+  <main id="main-content" class="site-main"><slot /></main>
 
-  <footer class="mx-auto max-w-[816px] px-5 pb-10 sm:px-6">
-    <div class="border-t pt-6 text-footnote text-muted-foreground">
+  <footer class="site-footer">
+    <div class="site-footer-inner">
       Copyright &copy; {new Date().getFullYear()} Mike Vincent. Los Angeles, CA &middot; U.S. Citizen.
     </div>
   </footer>
@@ -109,20 +108,13 @@ const canonical = new URL(path, 'https://mikevincent.dev');
       if (!header || !inlineTitle) return;
 
       function syncStickyBorder() {
-        const scrolled = window.scrollY > 0;
-        header.classList.toggle('border-transparent', !scrolled);
-        header.classList.toggle('border-border', scrolled);
+        header.classList.toggle('is-scrolled', window.scrollY > 0);
       }
       syncStickyBorder();
       window.addEventListener('scroll', syncStickyBorder, { passive: true });
 
       function setVisible(visible) {
-        inlineTitle.classList.toggle('-translate-y-2', !visible);
-        inlineTitle.classList.toggle('translate-y-0', visible);
-        inlineTitle.classList.toggle('opacity-0', !visible);
-        inlineTitle.classList.toggle('opacity-100', visible);
-        inlineTitle.classList.toggle('invisible', !visible);
-        inlineTitle.classList.toggle('pointer-events-none', !visible);
+        inlineTitle.classList.toggle('is-visible', visible);
       }
 
       if (!heroTitle || typeof IntersectionObserver === 'undefined') {

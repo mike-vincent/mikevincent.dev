@@ -1,11 +1,11 @@
 ---
-// A subsection inside Resume or Portfolio: hairline above, Apple Title 2 (22px) h3 heading, then its rows.
+// A subsection inside Resume or Portfolio: heading, optional inline actions, then its content.
 interface Props { id: string; label: string; borderless?: boolean; }
 const { id, label, borderless = false } = Astro.props;
 ---
-<section id={id} aria-labelledby={`${id}-heading`} class={borderless ? 'pt-8 pb-10' : 'py-10'}>
-  <div class="mb-5 flex items-center gap-3">
-    <h3 id={`${id}-heading`} class="font-display text-[1.5rem] sm:text-title-2 font-semibold text-foreground">{label}</h3>
+<section id={id} aria-labelledby={`${id}-heading`} class={borderless ? 'site-section site-section--first' : 'site-section'}>
+  <div class="section-header">
+    <h3 id={`${id}-heading`} class="section-heading">{label}</h3>
     <slot name="actions" />
   </div>
   <slot />
