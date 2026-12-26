@@ -19,5 +19,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0"
   }
 }
