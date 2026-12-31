@@ -39,7 +39,7 @@ export const portfolio: PortfolioItem[] = [
 
 // Independent engineering systems, nonprofits, and writing.
 export const projects: PortfolioItem[] = [
-  { name: "radioindex.org", url: "https://radioindex.org", description: "Rust historical radio archive and Cloudflare Workers edge search with speech ML and metadata extraction.", icon: "/assets/brands/radioindex-icon.svg" },
+  { name: "radioindex.org", url: "https://www.radioindex.org/", description: "Rust historical radio archive and Cloudflare Workers edge search with speech ML and metadata extraction.", icon: "/assets/brands/radioindex-icon.svg" },
   { name: "The Archive of American Radio, Inc.", url: "https://archiveofamericanradio.org", description: "Nonprofit preserving historic American radio broadcasts.", icon: "/assets/brands/archive-icon.svg" },
   { name: "iopictures.com", url: "https://iopictures.com", description: "Film licensing, rights management, royalty ledger payments, and digital distribution platform.", icon: "/assets/brands/iopictures-io-icon-v2.png" },
   { name: "timerfantasy.com", url: "https://timerfantasy.com", description: "Native macOS productivity timer with cloud sync.", icon: "/assets/brands/timerfantasy-icon-108.webp" },

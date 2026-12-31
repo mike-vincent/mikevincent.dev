@@ -11,7 +11,7 @@ He previously managed and mentored 18 engineers running cross-agency U.S. transi
 
 ## Projects
 
-- [Radio Index](https://radioindex.org): AI-powered search for American radio drama
+- [Radio Index](https://www.radioindex.org/): AI-powered search for American radio drama
 - [Timer Fantasy](https://timerfantasy.com): Big beautiful timers for the macOS desktop
 - [Quark's Outlines](https://dev.to/mike-vincent/series/31181): A beginner's guide to Python
 - [The Archive of American Radio, Inc.](https://archiveofamericanradio.org): A 501(c)(3) nonprofit
