@@ -54,10 +54,12 @@ async function withMcpEntry(site: AgentSite, res: Response, path: string): Promi
 const MERGED = /^\/(about|resume|works|brands|case-studies(\/.*)?)$/;
 // Routes from earlier versions of the site that are gone for good.
 const RETIRED = /^\/(blog|past-projects|tags|v[1-5]|devto)(\/.*)?$|^\/(projects|home|sitemap-index\.xml|rss\.xml)$/;
+// Non-HTML machine/discovery files that search engines should fetch but not index as web pages.
+const NOINDEX_PATHS = new Set(['/resume.json', '/sitemap.xml', '/openapi.json', '/llms.txt', '/auth.md']);
 
 export function legacyRoute(path: string): Response | null {
   if (MERGED.test(path)) return new Response(null, { status: 301, headers: { Location: 'https://mikevincent.dev/', 'Cache-Control': 'public, max-age=86400' } });
-  if (RETIRED.test(path)) return new Response('Gone\n', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+  if (RETIRED.test(path)) return new Response('Gone\n', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   return null;
 }
 
@@ -66,14 +68,28 @@ export async function serveEdge(site: AgentSite, request: Request): Promise<Resp
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const legacy = legacyRoute(path);
   if (legacy) return legacy;
+  if (url.protocol !== 'https:' || url.hostname !== 'mikevincent.dev') {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: `https://mikevincent.dev${url.pathname}${url.search}`, 'Cache-Control': 'public, max-age=86400' },
+    });
+  }
   if (DYNAMIC.has(path) || path.startsWith('/oauth/')) {
     const hit = await agentRoute(site, request);
-    if (hit) return hit;
+    if (hit) {
+      const out = new Response(hit.body, hit);
+      if (hit.status < 400) out.headers.set('X-Robots-Tag', 'noindex');
+      return out;
+    }
   }
   const read = request.method === 'GET' || request.method === 'HEAD';
   if (read && (path === '/.well-known/api-catalog' || path === '/.well-known/ai-catalog.json')) {
     const res = await fetch(new Request(url.toString(), { headers: { Accept: 'application/json' } }));
-    if (res.ok) return withMcpEntry(site, res, path);
+    if (res.ok) {
+      const out = await withMcpEntry(site, res, path);
+      out.headers.set('X-Robots-Tag', 'noindex');
+      return out;
+    }
     return res;
   }
   if (read && wantsMarkdown(request.headers.get('accept'))) {
@@ -83,6 +99,11 @@ export async function serveEdge(site: AgentSite, request: Request): Promise<Resp
     }
   }
   const res = await fetch(request);
+  if (NOINDEX_PATHS.has(path) || path.startsWith('/.well-known/')) {
+    const out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex');
+    return out;
+  }
   if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
   const out = new Response(res.body, res);
   out.headers.append('Link', linkHeader());

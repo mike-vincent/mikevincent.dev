@@ -10,3 +10,7 @@ workers_dev = false
 [[routes]]
 pattern = "mikevincent.dev/*"
 zone_name = "mikevincent.dev"
+
+[[routes]]
+pattern = "www.mikevincent.dev/*"
+zone_name = "mikevincent.dev"
