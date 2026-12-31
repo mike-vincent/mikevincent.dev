@@ -35,8 +35,8 @@ function companySpan(name: string) {
 
 export const GET: APIRoute = async () => {
   const [fontRegular, fontBold] = await Promise.all([
-    fetch('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff').then(r => r.arrayBuffer()),
-    fetch('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.woff').then(r => r.arrayBuffer()),
+    fetch('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/files/inter-latin-400-normal.woff').then(r => r.arrayBuffer()),
+    fetch('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/files/inter-latin-700-normal.woff').then(r => r.arrayBuffer()),
   ]);
 
   const companyChildren: any[] = [];
